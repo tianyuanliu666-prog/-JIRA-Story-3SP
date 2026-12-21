@@ -1,5 +1,7 @@
 build-image:
 	docker build -t 3sp .
+Install-Trivy:
+	aquasecurity/setup-trivy@v0.2.3
 Trivy-test:
 	trivy image --severity CRITICAL --ignore-unfixed 3sp
 smoke:

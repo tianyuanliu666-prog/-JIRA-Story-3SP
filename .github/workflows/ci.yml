@@ -19,6 +19,9 @@ jobs:
 
       - name: build image
         run: make build-image
+      
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.2.3
 
       - name: Runs Trivy
         run: make Trivy-test
