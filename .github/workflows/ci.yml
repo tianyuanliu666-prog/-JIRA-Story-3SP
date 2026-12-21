@@ -29,6 +29,14 @@ jobs:
       - name: docker running and health check
         run: make smoke
 
+      - name: Debug Docker
+        if: always()
+        run: |
+            docker ps -a
+            docker logs 3SP || true
+            docker inspect 3SP --format '{{json .State}}' || true
+            docker port 3SP || true
+            
       - name: clean up
         if : always()
         run: make clean
