@@ -6,6 +6,6 @@ Trivy-test:
 	trivy image --severity CRITICAL --ignore-unfixed 3sp
 smoke:
 	docker run -d -p 8080:8080 --name 3SP --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=128m 3sp 
-	curl -f --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/ || exit 1
+	curl -f --retry 10 --retry-all-errors --retry-delay 2 http://localhost:8080/ || exit 1
 clean:
 	docker rm -f 3SP || true
